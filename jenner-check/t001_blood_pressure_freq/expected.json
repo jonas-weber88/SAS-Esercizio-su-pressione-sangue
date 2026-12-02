@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-02T10:28:18.865650Z",
+  "_captured_run_id": "r_b354dd68799f400eb9308914bcdb3435",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.BLOOD has 30 observations and 7 variables.",
+    "NOTE: The data set WORK.BLOODPRESSURE has 8 observations and 4 variables.",
+    "NOTE: Table WORK.Q3_OUTPUT_FINAL created, with 21 rows and 5 columns."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

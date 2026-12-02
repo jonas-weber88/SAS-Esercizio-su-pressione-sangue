@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_blood_pressure_freq",
+  "source_file": "sangue.sas",
+  "source_blob_sha": "48f19dd07871d00861e969ab2d8359b8a27c044f",
+  "source_commit": "cd5327ce689ed1163045cf81e6243c2f012d67b1",
+  "notes": "Their sangue.sas unchanged except the blood.txt INFILE is swapped for inline DATALINES holding the first 30 rows of blood.txt, and the placeholder %let user_dir line is dropped."
+}

@@ -1,0 +1,89 @@
+                                One-Way Frequencies of Gender, Blood-Type, and Age Group                               1
+                                                                                 10:28 Wednesday, December 2, 2026
+
+                                                   The FREQ Procedure
+
+                                                        Gender
+
+                                                  Gender    Frequency
+                                                  -------------------
+                                                  Female          16
+                                                  Male            14
+
+                                                       Blood Type
+
+                                                 BloodType    Frequency
+                                                 ----------------------
+                                                 A                  13
+                                                 AB                  3
+                                                 B                   3
+                                                 O                  11
+
+                                                       Age Group
+
+                                                 AgeGroup    Frequency
+                                                 ---------------------
+                                                 Old               13
+                                                 Young             17
+                                One-Way Frequencies of Age from a Blood Pressure dataset                               2
+                                                                                 10:28 Wednesday, December 2, 2026
+
+                                                   The FREQ Procedure
+
+                                                   Age      Frequency
+                                                   ------------------
+                                                   <= 40           3
+                                                   41-60           3
+                                                   >= 61           2
+                                                   The Jenner System             10:28 Wednesday, December 2, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                      Cholesterol
+
+                                                  Chol      Frequency
+                                                  -------------------
+                                                  Normal          13
+                                                  High             9
+
+                                                 Frequency Missing = 8
+                                                   The Jenner System             10:28 Wednesday, December 2, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                      Cholesterol
+
+                                                  Chol       Frequency
+                                                  --------------------
+                                                  Missing           8
+                                                  Normal           13
+                                                  High              9
+                      Comparing the results of Proc Freq using User Formats and the Missing Option                     5
+                                                                                 10:28 Wednesday, December 2, 2026
+
+                                                           Total_     Total_    Proc_
+                                                           with_       no_      freq_
+                                  Chol       Frequency    missing    missing     diff
+
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         2           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  Normal         1           30         22        0
+                                  High           2           30         22        0
+                                  High           1           30         22        0
+                                  High           1           30         22        0
+                                  High           1           30         22        0
+                                  High           1           30         22        0
+                                  High           1           30         22        0
+                                  High           1           30         22        0
+                                  High           1           30         22        0
+                                  Missing        8           30         22        0
+

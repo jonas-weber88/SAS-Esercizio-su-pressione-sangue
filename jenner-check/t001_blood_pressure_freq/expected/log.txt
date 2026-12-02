@@ -1,0 +1,137 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4
+5          data blood;
+6             infile datalines truncover;
+7             length Gender $ 6 BloodType $ 2 AgeGroup $ 5;
+8             input Subject
+9                   Gender
+10                  BloodType
+11                  AgeGroup
+12                  WBC
+13                  RBC
+14                  Chol;
+15            label Gender = "Gender"
+16                  BloodType = "Blood Type"
+17                  AgeGroup = "Age Group"
+18                  Chol = "Cholesterol";
+19         datalines;
+50         ;
+51         run;
+NOTE: DATA WORK.BLOOD
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set WORK.BLOOD has 30 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+52
+53         /*lettura pressione sangue*/
+54         data bloodpressure;
+55            input Gender : $1.
+56                  Age
+57                  SBP
+58                  DBP;
+59         datalines;
+68         ;
+69
+70
+NOTE: DATA WORK.BLOODPRESSURE
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.BLOODPRESSURE has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+71         proc freq data= blood;
+72         	title Height=12pt font="Helvetica" color=White bcolor=LightBlue justify=center "One-Way Frequencies of Gender, Blood-Type, and Age Group";
+73         	tables gender bloodtype agegroup / nocum nopercent;
+74         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+75         title;
+76
+77
+78         proc format;
+79         	value age_grps
+80         	low - 40 = '<= 40'
+81         	41 - 60 = '41-60'
+82         	61 - high = '>= 61'
+83         	;
+84         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT age_grps defined (3 ranges).
+85
+86         proc freq data= bloodpressure;
+87         	title Height=12pt font="Helvetica" color=White bcolor=LightBlue justify=center "One-Way Frequencies of Age from a Blood Pressure dataset";
+88         	tables age / nocum nopercent;
+89         	format age age_grps.;
+90         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+91         title;
+92
+93
+94         proc format;
+95         	value chol_grps
+96         	low - 200 = 'Normal'
+97         	201-high = 'High'
+98         	. = 'Missing'
+99         	;
+100        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT chol_grps defined (3 ranges).
+101
+102        ods output OneWayFreqs=q3_output_pt1;
+NOTE: ODS OUTPUT: ONEWAYFREQS -> WORK.Q3_OUTPUT_PT1
+103        proc freq data= blood;
+104        	tables chol / nocum nopercent;
+105        	format chol chol_grps.;
+106        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+107
+108        ods output OneWayFreqs=q3_output_pt2;
+NOTE: ODS OUTPUT: ONEWAYFREQS -> WORK.Q3_OUTPUT_PT2
+109        proc freq data= blood;
+110        	tables chol / nocum nopercent missing;
+111        	format chol chol_grps.;
+112        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+113
+114        proc sql;
+115        create table q3_output_final as
+116        	select 	put(coalesce(a.Chol,b.Chol),chol_grps.) as Chol,
+117        			coalesce(a.Frequency,b.Frequency) as Frequency,
+118        			sum(b.Frequency) as Total_with_missing,
+119        			sum(a.Frequency) as Total_no_missing,
+120        			calculated Total_with_missing - calculated Total_no_missing as Proc_freq_diff
+121        	from q3_output_pt2 as b left join q3_output_pt1 as a
+122        	on a.Chol=b.Chol
+123        	;
+124        quit;
+NOTE: PROC SQL 
+
+NOTE: The query requires remerging summary statistics back with the original data.
+NOTE: Table WORK.Q3_OUTPUT_FINAL created, with 21 rows and 5 columns.
+NOTE: PROC SQL statement used.
+125
+126        proc print data=q3_output_final noobs;
+127        title Height=12pt font="Helvetica" color=White bcolor=LightBlue justify=center "Comparing the results of Proc Freq using User Formats and the Missing Option";
+128        run;
+NOTE: PROC PRINT data=WORK.Q3_OUTPUT_FINAL
+
+NOTE: PROC PRINT completed: 21 observations printed, 5 variables
+
+NOTE: There were 21 observations read from the data set WORK.Q3_OUTPUT_FINAL.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+129        title;
